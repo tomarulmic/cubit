@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cubit – All-in-One Tools</title>
+  <title>Cubit – All-in-One Offline Tools</title>
+  <meta name="description" content="30 offline-first everyday tools for Android: PDF Studio, Cubit Lens OCR, 50KB Photo Compressor, Invoice & HRA Receipt Maker, Renewals Alerts, Tax, EMI & Converters." />
+  <meta property="og:title" content="Cubit — 30 Offline Android Tools · Private" />
+  <meta property="og:description" content="PDF Studio, Lens OCR, 50KB Photo Compressor, Invoice & HRA Receipts, Renewals Alerts, Tax & EMI — offline-first and private." />
+  <meta property="og:image" content="https://tomarulmic.github.io/cubit/cubit_promo_card_1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://tomarulmic.github.io/cubit/" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
       --navy-deep: #02050d;
@@ -26,7 +34,7 @@
     .hero {
       background: radial-gradient(circle at 50% -20%, var(--royal), var(--navy) 55%, var(--navy-deep));
       color: #fff;
-      padding: 64px 20px 72px;
+      padding: 64px 20px 76px;
       text-align: center;
       border-bottom: 3px solid var(--gold);
     }
@@ -45,14 +53,21 @@
     }
     h1 {
       margin: 0 0 10px;
-      font-size: clamp(32px, 5vw, 44px);
+      font-size: clamp(32px, 5vw, 46px);
       color: var(--gold-light);
+      letter-spacing: -0.02em;
     }
     .sub {
-      max-width: 620px;
-      margin: 0 auto 24px;
+      max-width: 660px;
+      margin: 0 auto 26px;
       color: #d6e2f5;
       font-size: 17px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
     }
     .cta {
       display: inline-block;
@@ -63,70 +78,120 @@
       text-decoration: none;
       font-weight: 800;
       font-size: 15px;
+      box-shadow: 0 8px 22px rgba(240, 180, 41, 0.28);
+    }
+    .cta-ghost {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(253, 230, 138, 0.48);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .cta-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
     }
     main {
-      max-width: 820px;
-      margin: -28px auto 48px;
+      max-width: 920px;
+      margin: -30px auto 48px;
       padding: 0 16px;
     }
     .card {
       background: #fff;
       border: 1px solid rgba(217, 155, 28, 0.35);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 28px;
-      box-shadow: 0 12px 32px rgba(10, 31, 71, 0.06);
+      box-shadow: 0 12px 32px rgba(10, 31, 71, 0.07);
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 14px;
-      margin-top: 16px;
     }
     .item {
       background: #f3f8ff;
       border: 1px solid #d3e2f7;
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
     }
     .item strong {
       display: block;
       color: var(--navy);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+      font-size: 15.5px;
     }
     .item span {
       font-size: 14px;
       color: var(--muted);
+      display: block;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+    footer a {
+      color: var(--royal);
+      text-decoration: none;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
   <section class="hero">
-    <div class="pill">Offline-First &middot; 20 Tools &middot; India &amp; Global</div>
+    <div class="pill">Offline-First &middot; 30 Tools (India) &middot; 28 Tools (Global)</div>
     <h1>Cubit &ndash; All-in-One Tools</h1>
     <p class="sub">
-      20 essential calculators, converters, finance planners, photo &amp; PDF tools, QR codes, and Sticky Notes in one private ark.
+      Essential PDF, OCR, photo, invoice, receipt, renewal reminder, tax, finance, and everyday utility tools in one private, offline-first Android app &mdash; no account, no login, no tracking.
     </p>
-    <a class="cta" href="./privacy-policy.html">Privacy Policy</a> &nbsp;
-    <a class="cta" href="./terms.html">Terms of Service</a>
+    <div class="actions">
+      <a class="cta" href="https://play.google.com/store/apps/details?id=com.cubittools.cubit" target="_blank" rel="noopener">Install on Google Play &rarr;</a>
+      <a class="cta-ghost" href="./cubit_share_card.html">Share Card</a>
+      <a class="cta-ghost" href="./privacy-policy.html">Privacy Policy</a>
+      <a class="cta-ghost" href="./terms.html">Terms of Service</a>
+    </div>
   </section>
 
   <main>
     <div class="card">
       <div class="grid">
         <div class="item">
-          <strong>Document &amp; Photo Studio</strong>
-          <span>PDF Lock, Unlock, Merge, Split, Quick Sign PDF, Img-to-PDF, and Photo KB Compressor.</span>
+          <strong>PDF Studio &amp; Unlock</strong>
+          <span>Merge, split, password-lock, unlock a known password, sign with your drawn signature, and convert images to PDF 100% locally.</span>
         </div>
         <div class="item">
-          <strong>Finance &amp; Tax Planners</strong>
-          <span>EMI &amp; Loan, Gold Jewellery Bill, FD/RD/PPF, SIP, GST/Sales Tax, Discounts, and Bill Split.</span>
+          <strong>Cubit Lens &amp; Photo Tools</strong>
+          <span>On-device document scan &amp; OCR (Latin &amp; Devanagari), exact 20/50/100 KB photo &amp; passport resizer, and EXIF GPS privacy cleaner.</span>
         </div>
         <div class="item">
-          <strong>Everyday Utilities</strong>
-          <span>Scientific Calculator, Unit &amp; Land Converter, Offline QR Generator, Sticky Notes, World Clock, BMI &amp; Age.</span>
+          <strong>Invoice &amp; Receipt Maker</strong>
+          <span>GST/VAT invoices &amp; quotes with client/item book, Payment Receipts, and bulk multi-month HRA Rent Receipt PDFs (2 per A4 page).</span>
+        </div>
+        <div class="item">
+          <strong>Renewals &amp; Offline Reminders</strong>
+          <span>Track subscriptions, insurance &amp; warranties with automatic 3-day &amp; due-morning offline alerts, Sticky Notes &ldquo;Remind Me&rdquo;, and Invoice due reminders.</span>
+        </div>
+        <div class="item">
+          <strong>Finance, Tax &amp; Market Tools</strong>
+          <span>EMI &amp; prepayment, Income Tax (FY 2026&ndash;27), Salary/CTC, GST/VAT, FD/RD/PPF, SIP, Metals &amp; BTC bill calculator, and Currency Converter.</span>
+        </div>
+        <div class="item">
+          <strong>Everyday Utilities &amp; Text Studio</strong>
+          <span>Text Studio with OCR handoff, QR Studio, Password Generator, Scientific Calculator, Unit &amp; Land Converter, Date &amp; Age, World Clock &amp; BMI.</span>
         </div>
       </div>
     </div>
+
+    <footer>
+      <a href="./cubit_share_card.html">Share Card</a> &middot;
+      <a href="./privacy-policy.html">Privacy Policy</a> &middot;
+      <a href="./terms.html">Terms of Service</a> &middot;
+      <a href="mailto:tomarulmic@gmail.com">Contact Support</a>
+    </footer>
   </main>
 </body>
 </html>

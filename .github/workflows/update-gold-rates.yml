@@ -1,0 +1,157 @@
+name: Update Gold, Silver & BTC Rates Feed
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-gold-rates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch IBJA India Gold/Silver + XAU/XAG/BTC spot rates and write gold_rates.json
+        env:
+          GOLDAPI_KEY: ${{ secrets.GOLDAPI_KEY }}
+        run: |
+          node --input-type=module << 'EOF'
+          import { writeFileSync } from 'node:fs';
+
+          const TROY_OZ_GRAMS = 31.1034768;
+          const INDIA_LANDED_MULTIPLIER = 1.154;
+          const round2 = (n) => Math.round(n * 100) / 100;
+
+          async function fetchJson(url, headers = {}) {
+            const res = await fetch(url, {
+              headers,
+              signal: AbortSignal.timeout(15000),
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
+            return res.json();
+          }
+
+          async function fetchIbjaRates() {
+            const res = await fetch('https://ibjarates.com/', {
+              headers: { 'User-Agent': 'Mozilla/5.0 (Cubit Metals & BTC Feed)' },
+              signal: AbortSignal.timeout(15000),
+            });
+            if (!res.ok) throw new Error(`IBJA HTTP ${res.status}`);
+            const html = await res.text();
+            const readId = (id) => {
+              const m = html.match(new RegExp(`id="${id}"[^>]*>\\s*([0-9,]+(?:\\.[0-9]+)?)\\s*<`, 'i'));
+              if (!m) return null;
+              const n = Number(m[1].replace(/,/g, ''));
+              return Number.isFinite(n) && n > 0 ? n : null;
+            };
+            const g24 = (readId('lblGold999_PM') ?? readId('lblGold999_AM')) / 10;
+            const g22 = (readId('lblGold916_PM') ?? readId('lblGold916_AM')) / 10;
+            const g18Raw = readId('lblGold750_PM') ?? readId('lblGold750_AM');
+            const g14Raw = readId('lblGold585_PM') ?? readId('lblGold585_AM');
+            const silverKg = readId('lblSilver999_PM') ?? readId('lblSilver999_AM');
+            if (!Number.isFinite(g24) || g24 <= 0 || !Number.isFinite(g22) || g22 <= 0) {
+              throw new Error('Could not parse IBJA 999/916 gold labels');
+            }
+            return {
+              inrPerGram: {
+                '24k': round2(g24),
+                '22k': round2(g22),
+                '18k': round2(g18Raw ? g18Raw / 10 : (g24 * 18) / 24),
+                '14k': round2(g14Raw ? g14Raw / 10 : (g24 * 14) / 24),
+              },
+              silverInrPerGram: silverKg ? round2(silverKg / 1000) : null,
+            };
+          }
+
+          const [xauData, xagData, btcData, fxData] = await Promise.all([
+            process.env.GOLDAPI_KEY
+              ? fetchJson('https://www.goldapi.io/api/XAU/USD', {
+                  'x-access-token': process.env.GOLDAPI_KEY,
+                })
+              : fetchJson('https://api.gold-api.com/price/XAU'),
+            fetchJson('https://api.gold-api.com/price/XAG'),
+            fetchJson('https://api.gold-api.com/price/BTC'),
+            fetchJson('https://open.er-api.com/v6/latest/USD'),
+          ]);
+
+          const usd24k = Number(xauData.price_gram_24k ?? xauData.price / TROY_OZ_GRAMS);
+          const silverUsdPerOz = Number(xagData.price);
+          const btcUsd = Number(btcData.price);
+          const usdInr = Number(fxData?.rates?.INR);
+          const spotSource = process.env.GOLDAPI_KEY ? 'goldapi.io' : 'gold-api.com';
+
+          if (!Number.isFinite(usd24k) || usd24k <= 0) throw new Error(`Invalid XAU: ${usd24k}`);
+          if (!Number.isFinite(silverUsdPerOz) || silverUsdPerOz <= 0) throw new Error(`Invalid XAG: ${silverUsdPerOz}`);
+          if (!Number.isFinite(btcUsd) || btcUsd <= 0) throw new Error(`Invalid BTC: ${btcUsd}`);
+          if (!Number.isFinite(usdInr) || usdInr <= 0) throw new Error(`Invalid USD/INR: ${usdInr}`);
+
+          const silverUsdPerGram = silverUsdPerOz / TROY_OZ_GRAMS;
+
+          let inrPerGram;
+          let silverInrPerGram;
+          let source;
+          let benchmark;
+          try {
+            const ibja = await fetchIbjaRates();
+            inrPerGram = ibja.inrPerGram;
+            silverInrPerGram = ibja.silverInrPerGram ?? round2(silverUsdPerGram * usdInr * INDIA_LANDED_MULTIPLIER);
+            source = `ibja+${spotSource}`;
+            benchmark = 'IBJA India (ex-GST)';
+          } catch (err) {
+            console.warn('IBJA fetch failed, using landed-bullion estimate:', err.message);
+            const landed24 = usd24k * usdInr * INDIA_LANDED_MULTIPLIER;
+            inrPerGram = {
+              '24k': round2(landed24),
+              '22k': round2((landed24 * 22) / 24),
+              '18k': round2((landed24 * 18) / 24),
+              '14k': round2((landed24 * 14) / 24),
+            };
+            silverInrPerGram = round2(silverUsdPerGram * usdInr * INDIA_LANDED_MULTIPLIER);
+            source = `${spotSource}+landed-inr`;
+            benchmark = 'Est. India landed (ex-GST)';
+          }
+
+          const payload = {
+            schemaVersion: 2,
+            source,
+            benchmark,
+            updatedAtUtc: new Date().toISOString(),
+            usdInr: round2(usdInr),
+            inrPerGram,
+            usdPerGram: {
+              '24k': round2(usd24k),
+              '22k': round2((usd24k * 22) / 24),
+              '18k': round2((usd24k * 18) / 24),
+              '14k': round2((usd24k * 14) / 24),
+            },
+            silverInrPerGram,
+            silverUsdPerGram: round2(silverUsdPerGram),
+            silverUsdPerOz: round2(silverUsdPerOz),
+            btcUsd: round2(btcUsd),
+            btcInr: round2(btcUsd * usdInr),
+          };
+
+          writeFileSync('gold_rates.json', `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+          console.log('Wrote gold_rates.json:', JSON.stringify(payload));
+          EOF
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet gold_rates.json; then
+            echo "gold_rates.json unchanged; skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gold_rates.json
+          git commit -m "chore: update gold_rates.json"
+          git push

@@ -122,40 +122,41 @@
   <main>
     <article class="card">
       <div class="meta">
-        <span><strong>Effective Date:</strong> December 18, 2026</span>
+        <span><strong>Effective Date:</strong> December 24, 2026</span>
         <span><strong>Developer:</strong> Thomas Michael</span>
         <span><strong>Contact:</strong> <a href="mailto:tomarulmic@gmail.com">tomarulmic@gmail.com</a></span>
       </div>
 
       <p>
         <strong>Cubit – All-in-One Tools</strong> (&ldquo;Cubit&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;the App&rdquo;)
-        is built as a privacy-first, offline-first utility toolkit for mobile and tablet devices.
+        is built as a privacy-first, offline-first utility toolkit for Android phones and tablets.
         This Privacy Policy explains how information is handled when you use the App.
       </p>
 
       <div class="highlight">
-        <strong>Summary for v1:</strong> Cubit requires no account or login and does <strong>not</strong> collect,
+        <strong>Summary for v1.x:</strong> Cubit requires no account or login and does <strong>not</strong> collect,
         transmit, sell, or share personal user data.
       </div>
 
       <h2>1. Information We Collect</h2>
       <p>
         Cubit does <strong>not</strong> require registration, sign-in, email addresses, phone numbers, or user profiles,
-        and in v1 does not collect or share personal data with third parties.
+        and currently does not collect or share personal data with third parties.
       </p>
 
       <h2>2. On-Device Storage</h2>
       <p>
-        Preferences and items you create—such as your optional nickname, sticky notes, checklists, saved calculation history,
-        default gold rate, region (India or Global), language, and theme settings—are stored strictly on your device using
-        Android&rsquo;s application preferences storage (<code>SharedPreferences</code>).
+        Preferences and items you create&mdash;such as your optional nickname, sticky notes, checklists, saved calculation history,
+        tracked renewals &amp; expiries, business profile, clients, catalogs, invoices, quotes, receipt settings, local reminder
+        metadata (<code>cubit_reminders_v1</code>), default gold rate, region (India or Global), language, and theme settings&mdash;are
+        stored strictly on your device using Android&rsquo;s application preferences storage (<code>SharedPreferences</code>).
       </p>
       <p>
         You can edit or clear stored data anytime from inside the App&rsquo;s <strong>Saved</strong> / <strong>Settings</strong>
         screens or via Android device Settings (App Info &rarr; Clear storage / Uninstall).
       </p>
 
-      <h2>3. Document, Photo &amp; QR Code Processing</h2>
+      <h2>3. Document, Photo, OCR &amp; Productivity Processing</h2>
       <ul>
         <li>
           <strong>PDF Studio &amp; PDF Unlock:</strong> PDF locking, unlocking (with a password you provide), merging,
@@ -163,26 +164,75 @@
           handwritten signatures, and PDF passwords never leave your device.
         </li>
         <li>
-          <strong>Photo Compressor:</strong> Image resizing and KB compression (including Passport, Signature, and Exam presets)
-          are performed locally on your device without uploading photos.
+          <strong>Photo Compressor &amp; Photo Privacy (EXIF Cleaner):</strong> Image resizing, KB compression,
+          passport/signature processing (including 4&times;6 printable sheets and background whitening), and GPS/EXIF metadata
+          stripping are performed locally on your device without uploading photos.
         </li>
         <li>
-          <strong>QR Generator:</strong> UPI, Wi-Fi, URL, and text QR codes are generated locally on your device.
+          <strong>QR Studio &amp; Cubit Lens (Document Scanner / OCR):</strong> QR/barcode scanning and document scanning run
+          through Google Play services without requesting the <code>CAMERA</code> permission. On-device text recognition (OCR)
+          uses ML Kit locally for English/Latin and Hindi/Devanagari scripts.
+        </li>
+        <li>
+          <strong>Invoice &amp; Quote Maker / Receipt Maker / Local Backups:</strong> Business profiles, clients, catalogs,
+          invoices, quotes, bulk HRA Rent Receipts, Payment Receipts, PDFs, and JSON backup files are generated and stored
+          strictly on your device or wherever you explicitly choose to save/share them.
+        </li>
+        <li>
+          <strong>Text Studio &amp; Password Generator:</strong> Text transforms, pattern extractors, and generated passwords or
+          passphrases run 100% offline on device; generated passwords are never saved to history.
         </li>
       </ul>
 
-      <h2>4. Calendar Reminders (Zero-Permission Intent)</h2>
-      <p>
-        When you add a reminder from Sticky Notes, Cubit uses Android&rsquo;s standard <code>ACTION_INSERT</code> system intent
-        to open your chosen calendar app with pre-filled event text and time. Cubit does <strong>not</strong> request Calendar
-        runtime permissions and cannot read your existing calendar events.
-      </p>
+      <h2>4. Optional Permissions &amp; System Services</h2>
+      <ul>
+        <li>
+          <strong>Local Reminder Notifications (<code>POST_NOTIFICATIONS</code> &amp; <code>RECEIVE_BOOT_COMPLETED</code>, optional):</strong>
+          Used solely to deliver offline due-date alerts for Renewals, Sticky Notes, and Invoices via Android&rsquo;s standard
+          <code>AlarmManager</code> (no exact-alarm permission and no remote push servers). Scheduled reminder metadata remains
+          strictly on your device and is re-armed locally after device reboot or app update. You can turn reminders off anytime in
+          <strong>Settings &rarr; Reminders</strong>.
+        </li>
+        <li>
+          <strong>Microphone (<code>RECORD_AUDIO</code>, optional):</strong> Requested only when you tap the microphone icon
+          for Voice Search or Sticky Notes dictation. Cubit prefers Android&rsquo;s on-device speech recognizer and never records
+          in the background or uploads audio to Cubit servers.
+        </li>
+        <li>
+          <strong>Biometric Lock (<code>USE_BIOMETRIC</code>, optional):</strong> Used solely if you enable
+          &ldquo;Lock Notes &amp; Saved&rdquo; in Settings. Authentication is handled exclusively by Android&rsquo;s system
+          <code>BiometricPrompt</code>; Cubit never accesses fingerprint or face templates.
+        </li>
+        <li>
+          <strong>Calendar Reminders (Zero-Permission Intent):</strong> When you add a calendar event from Sticky Notes or
+          Renewals, Cubit uses Android&rsquo;s standard <code>ACTION_INSERT</code> system intent to open your chosen calendar app
+          with pre-filled details. Cubit does <strong>not</strong> request Calendar permissions or read existing calendar events.
+        </li>
+        <li>
+          <strong>Google Play In-App Review:</strong> Cubit may occasionally display Google Play&rsquo;s native in-app rating prompt
+          after successful document or photo exports. The flow is handled entirely by Google Play services; Cubit never receives
+          your Play account identity or review metadata.
+        </li>
+      </ul>
 
       <h2>5. Network Usage</h2>
       <p>
-        The only network request in v1 is optional currency exchange-rate refreshing inside the <strong>Currency Converter</strong>
-        tool, which downloads public exchange-rate tables from ExchangeRate-API (<code>open.er-api.com</code>) without sending
-        account details, personal identifiers, or device tracking IDs.
+        Optional network requests are strictly anonymous reference-rate refreshes:
+      </p>
+      <ul>
+        <li>
+          <strong>Currency Converter:</strong> Optional live exchange-rate refresh downloads public exchange-rate tables from
+          ExchangeRate-API (<code>open.er-api.com</code>).
+        </li>
+        <li>
+          <strong>Metals &amp; BTC (Gold, Silver &amp; Bitcoin):</strong> Optional scheduled market-rate refresh downloads a
+          static JSON file hosted at <code>tomarulmic.github.io/cubit/gold_rates.json</code> (falling back to public
+          <code>api.gold-api.com</code> spot quotes if needed).
+        </li>
+      </ul>
+      <p>
+        Neither request sends account details, personal identifiers, or device tracking IDs, and both tools continue working
+        fully offline using cached/bundled rates.
       </p>
 
       <h2>6. Children&rsquo;s Privacy</h2>
@@ -204,7 +254,7 @@
     </article>
 
     <footer>
-      <a href="./index.html">&larr; Back to Cubit</a> &middot; <a href="./terms.html">Terms of Service</a> &middot; <a href="mailto:tomarulmic@gmail.com">Contact Support</a>
+      <a href="./index.html">&larr; Back to Cubit</a> &middot; <a href="./cubit_share_card.html">Share Card</a> &middot; <a href="./terms.html">Terms of Service</a> &middot; <a href="mailto:tomarulmic@gmail.com">Contact Support</a>
     </footer>
   </main>
 </body>
