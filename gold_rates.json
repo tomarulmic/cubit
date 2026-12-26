@@ -2,13 +2,13 @@
   "schemaVersion": 2,
   "source": "gold-api.com+landed-inr",
   "benchmark": "Est. India landed (ex-GST)",
-  "updatedAtUtc": "2026-12-25T22:26:55.884Z",
+  "updatedAtUtc": "2026-12-26T04:29:14.279Z",
   "usdInr": 92.95,
   "inrPerGram": {
-    "24k": 12543.26,
-    "22k": 11497.98,
-    "18k": 9407.44,
-    "14k": 7316.9
+    "24k": 12542.15,
+    "22k": 11496.97,
+    "18k": 9406.61,
+    "14k": 7316.25
   },
   "usdPerGram": {
     "24k": 116.93,
@@ -16,9 +16,9 @@
     "18k": 87.7,
     "14k": 68.21
   },
-  "silverInrPerGram": 146.99,
+  "silverInrPerGram": 146.98,
   "silverUsdPerGram": 1.37,
   "silverUsdPerOz": 42.62,
-  "btcUsd": 50041.79,
-  "btcInr": 4651619.09
+  "btcUsd": 48780.42,
+  "btcInr": 4533968.26
 }
