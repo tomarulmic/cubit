@@ -1,24 +1,24 @@
 {
   "schemaVersion": 2,
-  "source": "ibja+gold-api.com",
-  "benchmark": "IBJA India (ex-GST)",
-  "updatedAtUtc": "2026-12-28T15:30:24.837Z",
-  "usdInr": 93,
+  "source": "gold-api.com+landed-inr",
+  "benchmark": "Est. India landed (ex-GST)",
+  "updatedAtUtc": "2026-12-29T01:27:52.580Z",
+  "usdInr": 93.53,
   "inrPerGram": {
-    "24k": 12474.5,
-    "22k": 11426.6,
-    "18k": 9355.9,
-    "14k": 7297.6
+    "24k": 12522.96,
+    "22k": 11479.38,
+    "18k": 9392.22,
+    "14k": 7305.06
   },
   "usdPerGram": {
-    "24k": 115.49,
-    "22k": 105.87,
-    "18k": 86.62,
-    "14k": 67.37
+    "24k": 116.03,
+    "22k": 106.36,
+    "18k": 87.02,
+    "14k": 67.68
   },
-  "silverInrPerGram": 146.86,
-  "silverUsdPerGram": 1.35,
-  "silverUsdPerOz": 41.85,
-  "btcUsd": 48662.04,
-  "btcInr": 4525452.11
+  "silverInrPerGram": 146.56,
+  "silverUsdPerGram": 1.36,
+  "silverUsdPerOz": 42.24,
+  "btcUsd": 48969.06,
+  "btcInr": 4579848.69
 }
